@@ -69,6 +69,8 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
   const paddingStartEnd = "20px";
 
   const createLinks = (routes) => {
+    console.log("Create Links>>>>");
+    console.log("Routes>>>", routes);
     return routes.map((props, key) =>
       props?.group ? (
         <SideBarGroup key={`side-bar-group-${key}`} {...props} />
@@ -79,10 +81,10 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
   };
 
   const SideBarGroup = (props) => {
-    const canAccess =
-      homeData?.access &&
-      checkMenuAccessMatrix(homeData?.access, props.permissions);
-    if (!canAccess) return <span />;
+    // const canAccess =
+    //   homeData?.access &&
+    //   checkMenuAccessMatrix(homeData?.access, props.permissions);
+    // if (!canAccess) return <span />;
 
     return (
       <Box mt={sideBarShowHide ? 0 : 5}>
@@ -112,11 +114,11 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
     const key = props.label?.split(" ").join("");
     const DropdownIcon = menuCollapse[key] ? IoChevronUp : IoChevronDown;
 
-    const canAccess =
-      homeData?.access &&
-      checkMenuAccessMatrix(homeData?.access, props.permissions);
-    if (!canAccess) return <span />;
-
+    // const canAccess =
+    //   homeData?.access &&
+    //   checkMenuAccessMatrix(homeData?.access, props.permissions);
+    // if (!canAccess) return <span />;
+    
     const SideBarHideTriggerButton = ({ ...rest }) => (
       <Button
         boxSize="initial"
@@ -220,13 +222,13 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
                   items: (props?.children || []).map((cProps, index) => {
                     const isMenuItemActive =
                       activeRoute(cProps.href || "") === "active";
-                    const canAccess =
-                      homeData?.access &&
-                      checkMenuAccessMatrix(
-                        homeData?.access,
-                        cProps.permissions
-                      );
-                    if (!canAccess) return "";
+                    // const canAccess =
+                    //   homeData?.access &&
+                    //   checkMenuAccessMatrix(
+                    //     homeData?.access,
+                    //     cProps.permissions
+                    //   );
+                    // if (!canAccess) return "";
 
                     const key2 = cProps.label.split(" ").join("");
                     const contentId = `sidebar-minimise-${key2}`;
@@ -472,15 +474,15 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
           >
             {props.children?.map((item, index) => {
               const isActive = activeRoute(item.href, item.root) === "active";
-              const canAccess =
-                homeData?.access &&
-                checkMenuAccessMatrix(homeData?.access, item.permissions);
+              // const canAccess =
+              //   homeData?.access &&
+              //   checkMenuAccessMatrix(homeData?.access, item.permissions);
               const key2 = item?.label?.split(" ")?.join("");
               const DropdownIcon = menuCollapse[key2]
                 ? IoChevronUp
                 : IoChevronDown;
 
-              if (!canAccess) return "";
+              //if (!canAccess) return "";
               return (
                 <>
                   <Box
@@ -532,10 +534,10 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
   };
 
   const SideBarText = (props) => {
-    const canAccess =
-      homeData?.access &&
-      checkMenuAccessMatrix(homeData?.access, props.permissions);
-    if (!canAccess) return <span />;
+    // const canAccess =
+    //   homeData?.access &&
+    //   checkMenuAccessMatrix(homeData?.access, props.permissions);
+    // if (!canAccess) return <span />;
 
     const isActive = activeRoute(props.href, props.root) === "active";
     const textColor = isActive ? activeColor : inactiveColor;

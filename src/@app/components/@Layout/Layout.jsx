@@ -38,7 +38,7 @@ export default function Layout(props) {
 
 	const getActiveRoute = (routes) => {
 		const pathname = router?.pathname
-		let activeRoute = 'Go-Lender';
+		let activeRoute = 'Go-Recon';
 		for (const route of routes) {
 			if (route.children) {
 				let collapseActiveRoute = getActiveRoute(route.children);
@@ -108,20 +108,13 @@ export default function Layout(props) {
 		}
 	}, [homeData])
 
-	useEffect(() => {
-		//Update the screen Locale
-		if (router.locale !== screenLocale) {
-			router.replace(router.asPath, undefined, { locale: screenLocale });
-		}
-	}, [router])
-
 	const widthWithSideBar = sideBarShowHide ? Spacing.sidebarHide + "px" : Spacing.sidebar + "px";
 	//check is root page
 	const isRoot = router?.pathname === "/applicationRaise" || router?.pathname === '/' || router?.pathname === "/forgot_password" || (homeData.chgpwd ? router?.pathname === "/profile/changePassword" : false)
 	return (
 		<ChakraProvider theme={chakraTheme} resetCss={false}>
 			{!isRoot && <Sidebar
-				logoText={'Go-Lender'}
+				logoText={'Go-Recon'}
 				display='none'
 				sidebarVariant={sidebarVariant}
 				sideBarShowHide={sideBarShowHide}
@@ -137,7 +130,7 @@ export default function Layout(props) {
 				{!isRoot && <Portal>
 					<AdminNavbar
 						onOpen={onOpen}
-						logoText={'Go-Lender'}
+						logoText={'Go-Recon'}
 						brandText={getActiveRoute(menus)}
 						secondary={getActiveNavbar(menus)}
 						fixed={fixed}

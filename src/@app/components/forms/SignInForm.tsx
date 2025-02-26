@@ -40,15 +40,16 @@ import {
     });
   
     async function onSubmit(values: any) {
-      const { success } = await sendRequest({
-        fn: postLogin(values),
-        formik,
-      });
+      // const { success } = await sendRequest({
+      //   fn: postLogin(values),
+      //   formik,
+      // });
   
-      if (success) {
-        //formik.resetForm()
-        router.push("/dashboard");
-      }
+      // if (success) {
+      //   //formik.resetForm()
+      //   router.push("/dashboard");
+      // }
+      router.push("/dashboard");
     }
   
     const handleShowPassword = () => {

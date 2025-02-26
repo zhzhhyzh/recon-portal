@@ -57,7 +57,7 @@ function Sidebar(props) {
         >
           <SidebarContent
             routes={menus}
-            logoText={"Go-Lender"}
+            logoText={"Go-Recon"}
             display="none"
             sidebarVariant={sidebarVariant}
             sideBarShowHide={sideBarShowHide}

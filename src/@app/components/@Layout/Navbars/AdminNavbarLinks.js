@@ -67,7 +67,7 @@ export default function HeaderLinks(props) {
       gap={2}
     >
       <SidebarResponsive
-        logoText={"Go-Lender"}
+        logoText={"Go-Recon"}
         secondary={props.secondary}
         routes={menus}
         // logo={logo}

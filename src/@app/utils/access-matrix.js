@@ -973,83 +973,84 @@ const accessPath = {
 };
 
 export function checkAccessMatrixRedirect(router, accessMatrix) {
-  let redirect = false;
-  if (accessPath[router.pathname]) {
-    let paths = [];
-    if (Array.isArray(accessPath[router.pathname])) {
-      paths = accessPath[router.pathname];
-    } else {
-      paths = [accessPath[router.pathname]];
-    }
+  // let redirect = false;
+  // if (accessPath[router.pathname]) {
+  //   let paths = [];
+  //   if (Array.isArray(accessPath[router.pathname])) {
+  //     paths = accessPath[router.pathname];
+  //   } else {
+  //     paths = [accessPath[router.pathname]];
+  //   }
 
-    for (const path of paths) {
-      if (
-        !path ||
-        !accessMatrix[path.type] ||
-        (accessMatrix[path.type] && accessMatrix[path.type].length === 0)
-      ) {
-        redirect = true;
-      } else {
-        const functionAccess = accessMatrix[path.type].find(
-          (item) => item.prfuncde === path.function
-        );
+  //   for (const path of paths) {
+  //     if (
+  //       !path ||
+  //       !accessMatrix[path.type] ||
+  //       (accessMatrix[path.type] && accessMatrix[path.type].length === 0)
+  //     ) {
+  //       redirect = true;
+  //     } else {
+  //       const functionAccess = accessMatrix[path.type].find(
+  //         (item) => item.prfuncde === path.function
+  //       );
 
-        if (functionAccess === undefined) {
-          redirect = true;
-        } else if (functionAccess?.prfunacs === 0) {
-          redirect = true;
-        } else {
-          const actionAccess = functionAccess?.actions.find(
-            (item) => item.key === path.action
-          );
-          if (actionAccess?.checked === 0) {
-            redirect = true;
-          }
-        }
-      }
-    }
-  }
-  if (redirect) {
-    router.replace("/");
-  }
+  //       if (functionAccess === undefined) {
+  //         redirect = true;
+  //       } else if (functionAccess?.prfunacs === 0) {
+  //         redirect = true;
+  //       } else {
+  //         const actionAccess = functionAccess?.actions.find(
+  //           (item) => item.key === path.action
+  //         );
+  //         if (actionAccess?.checked === 0) {
+  //           redirect = true;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
+  // if (redirect) {
+  //   router.replace("/");
+  // }
 }
 
 export function checkAccessMatrix(accessMatrix, path) {
   let canAccess = true;
-  const functionAccess = accessMatrix[path.type].find(
-    (item) => item.prfuncde === path.function
-  );
+  // const functionAccess = accessMatrix[path.type].find(
+  //   (item) => item.prfuncde === path.function
+  // );
 
-  if (functionAccess?.prfunacs === 0) {
-    canAccess = false;
-  } else {
-    const actionAccess = functionAccess?.actions.find(
-      (item) => item.key === path.action
-    );
-    if (actionAccess?.checked === 0) {
-      canAccess = false;
-    }
-  }
+  // if (functionAccess?.prfunacs === 0) {
+  //   canAccess = false;
+  // } else {
+  //   const actionAccess = functionAccess?.actions.find(
+  //     (item) => item.key === path.action
+  //   );
+  //   if (actionAccess?.checked === 0) {
+  //     canAccess = false;
+  //   }
+  // }
   return canAccess;
 }
 
 export function checkMenuAccessMatrix(accessMatrix, paths) {
   if (!paths) return true;
 
-  let canAccess = false;
-  for (const path of paths) {
-    const functionAccess = accessMatrix[path.type] ? accessMatrix[path.type].find(
-      (item) => item.prfuncde === path.function
-    ) : {};
+  let canAccess = true;
+  // let canAccess = false;
+  // for (const path of paths) {
+  //   const functionAccess = accessMatrix[path.type] ? accessMatrix[path.type].find(
+  //     (item) => item.prfuncde === path.function
+  //   ) : {};
 
-    if (functionAccess?.prfunacs === 1) {
-      const actionAccess = functionAccess?.actions.find(
-        (item) => item.key === path.action
-      );
-      if (actionAccess?.checked === 1) {
-        canAccess = true;
-      }
-    }
-  }
+  //   if (functionAccess?.prfunacs === 1) {
+  //     const actionAccess = functionAccess?.actions.find(
+  //       (item) => item.key === path.action
+  //     );
+  //     if (actionAccess?.checked === 1) {
+  //       canAccess = true;
+  //     }
+  //   }
+  // }
   return canAccess;
 }
