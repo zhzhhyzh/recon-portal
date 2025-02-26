@@ -44,6 +44,7 @@
         "js-file-download": "^0.4.12",
         "moment": "^2.30.1",
         "next": "^13.4.4",
+        "next-i18next": "^15.4.2",
         "react": "^18.2.0",
         "react-apexcharts": "^1.4.1",
         "react-chakra-pagination": "^2.0.7",
