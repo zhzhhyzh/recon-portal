@@ -8,8 +8,8 @@
         "build": "next build",
         "prestart": "env-cmd -f .env.production next build",
         "prestart:staging": "env-cmd -f .env.staging next build",
-        "start": "next start -p 7800",
-        "start:staging": "next start -p 7804",
+        "start": "next start -p 7805",
+        "start:staging": "next start -p 7805",
         "lint": "next lint",
         "build:static": "next build && next export"
     },
