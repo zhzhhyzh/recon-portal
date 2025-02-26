@@ -171,7 +171,7 @@ export const API_ROUTES = {
   REPORT_GENERATEREWARD: "report/generateRewardReport",
   REPORT_LISTREWARD: "report/listReward",
   REPORT_DOWNLOAD: "report/download",
-  
+
   NOT_SCHEDULE_DETAIL: "psnotipf/schedule",
   NOT_SCHEDULE_CREATE: "psnotipf/create_schedule",
   NOT_SCHEDULE_UPDATE: "psnotipf/update_schedule",
@@ -184,4 +184,13 @@ export const API_ROUTES = {
   NOT_HISTORY_TEMPLATE_LIST: "psnotipf/list_history_template",
   NOT_HISTORY_TEMPLATE_LIST_DETAIL: "psnotipf/list_history_template_detail",
   NOT_HISTORY_RECIPIENTS: "psnotipf/list_history_recipients",
+
+  NOT_HISTORY_ACCOUNT_LIST: "psnotipf/list_history_account",
+
+  // TRANSACTION CODE
+  TRAN_CODE_LIST: "pstrnscd/list",
+  TRAN_CODE_DETAIL: "pstrnscd/detail",
+  TRAN_CODE_CREATE: "pstrnscd/create",
+  TRAN_CODE_UPDATE: "pstrnscd/update",
+  TRAN_CODE_DELETE: "pstrnscd/delete",
 };

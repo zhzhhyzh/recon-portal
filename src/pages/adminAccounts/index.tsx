@@ -69,26 +69,8 @@ import { PopUpPasswordSchema } from "@app/components/forms/@schemas/profileSchem
 import { ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
 import CustomFormLabel from "@app/components/common/FormLabel/CustomFormLabel";
 import { GetStaticProps } from "next";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import nextI18NextConfig from "../../../next-i18next.config.js";
-import { useTranslation } from "next-i18next";
-
-export const getStaticProps: GetStaticProps = async ({ locale }) => ({
-  props: {
-    ...(await serverSideTranslations(
-      locale!,
-      [
-        "app", //must include on every page level
-        "menu", //must include on every page level
-        "administration",
-      ],
-      nextI18NextConfig
-    )),
-  },
-});
 
 export default function AdminAccountsPage() {
-  const { t } = useTranslation("administration");
   const router = useRouter();
   const dispatch = useAppDispatch();
   const homeData = useAppSelector(selectHome);
@@ -113,7 +95,7 @@ export default function AdminAccountsPage() {
 
   const columns: any[] = [
     {
-      title: t("User ID"),
+      title: "User ID",
       dataIndex: "psusrunm",
       key: "psusrunm",
       // render: (_: any, record: any) => (
@@ -121,22 +103,22 @@ export default function AdminAccountsPage() {
       // )
     },
     {
-      title: t("Name"),
+      title: "Name",
       dataIndex: "psusrnam",
       key: "psusrnam",
     },
     {
-      title: t("Role"),
+      title: "Role",
       dataIndex: "psusrroldsc",
       key: "psusrroldsc",
     },
     {
-      title: t("Status"),
+      title: "Status",
       dataIndex: "psusrstsdsc",
       key: "psusrstsdsc",
     },
     {
-      title: t("Actions"),
+      title: "Actions",
       key: "action",
       align: "center",
       width: "10rem",
@@ -151,7 +133,7 @@ export default function AdminAccountsPage() {
             /> */}
             {homeData?.access &&
               checkAccessMatrix(homeData?.access, accessType.ADMA_EDIT) && (
-                <Tooltip label={t("Reset Password")} fontSize="sm">
+                <Tooltip label={"Reset Password"} fontSize="sm">
                   <IconButton
                     variant="outline"
                     size={"sm"}
@@ -171,7 +153,7 @@ export default function AdminAccountsPage() {
               )}
             {homeData?.access &&
               checkAccessMatrix(homeData?.access, accessType.ADMA_EDIT) && (
-                <Tooltip label={t("Edit")} fontSize="sm">
+                <Tooltip label={"Edit"} fontSize="sm">
                   <IconButton
                     variant="outline"
                     size={"sm"}
@@ -191,7 +173,7 @@ export default function AdminAccountsPage() {
               )}
             {homeData?.access &&
               checkAccessMatrix(homeData?.access, accessType.ADMA_DEL) && (
-                <Tooltip label={t("Delete")} fontSize="sm">
+                <Tooltip label={"Delete"} fontSize="sm">
                   <IconButton
                     variant="outline"
                     size={"sm"}
@@ -217,14 +199,14 @@ export default function AdminAccountsPage() {
                     id: record?.id,
                     file: extra.file,
                   },
-                  label: t("Maint Log"),
+                  label: "Maint Log",
                   breadcrumbRoute: [
                     {
-                      title: t("User Accounts"),
+                      title: "User Accounts",
                       href: `/adminAccounts`,
                     },
                     {
-                      title: t("Maintenance Log"),
+                      title: "Maintenance Log",
                     },
                   ],
                 },
@@ -383,12 +365,12 @@ export default function AdminAccountsPage() {
         <Flex justifyContent={"space-between"} pl={4} pr={4} pt={4}>
           <Flex direction={"column"} alignSelf={"center"}>
             <Text fontSize={"3xl"} fontWeight="normal" mb={1}>
-              {t("User Accounts")}
+              {"User Accounts"}
             </Text>
             <Breadcrumbs
               breadcrumbItems={[
                 {
-                  title: t("User Accounts"),
+                  title: "User Accounts",
                 },
               ]}
             />
@@ -474,7 +456,7 @@ export default function AdminAccountsPage() {
       >
         <ModalOverlay />
         <ModalContent>
-          <ModalHeader>{t("Reset Password")}</ModalHeader>
+          <ModalHeader>{"Reset Password"}</ModalHeader>
           <ModalCloseButton />
           <form onSubmit={formik.handleSubmit}>
             <ModalBody pb={6}>
@@ -494,7 +476,7 @@ export default function AdminAccountsPage() {
                       }
                     >
                       {/* <FormLabel>New Password*</FormLabel> */}
-                      <CustomFormLabel labelText={t("New Password")} />
+                      <CustomFormLabel labelText={"New Password"} />
                       <InputGroup>
                         <Input
                           pr="4.5rem"
@@ -531,7 +513,7 @@ export default function AdminAccountsPage() {
                       }
                     >
                       {/* <FormLabel>Confirm Password*</FormLabel> */}
-                      <CustomFormLabel labelText={t("Confirm Password")} />
+                      <CustomFormLabel labelText={"Confirm Password"} />
                       <InputGroup>
                         <Input
                           pr="4.5rem"

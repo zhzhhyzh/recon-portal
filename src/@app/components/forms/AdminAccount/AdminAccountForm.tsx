@@ -42,11 +42,8 @@ import { DDL_TYPES } from "@app/interfaces/ddl.types";
 import Breadcrumbs from "@app/components/common/Breadcrumbs/Breadcrumbs";
 import Buttons from "@app/components/common/Buttons/Buttons";
 import Accessibility from "@app/components/pages/accessibility/Accessibility";
-import useFetchDDLEntity from "@app/hooks/selector/useFetchDDLEntity";
-import { useTranslation } from "next-i18next";
 
 export default function AdminAccountsForm(props: any) {
-  const { t } = useTranslation("administration");
   const { sendRequest, loading } = useApi({ title: "Admin Account" });
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -55,7 +52,6 @@ export default function AdminAccountsForm(props: any) {
   const [detailData] = useFetchAdminAccountsDetail(id);
 
   const [ddlData] = useFetchDDL({ code: ["USRSTS", "USRROLE"] });
-  const [entities] = useFetchDDLEntity();
 
   const initialValues = {
     psusrunm: "",
@@ -124,17 +120,17 @@ export default function AdminAccountsForm(props: any) {
       <Flex justifyContent={"space-between"} pl={4} pr={4} pt={4}>
         <Flex direction={"column"} alignSelf={"center"}>
           <Text fontSize={"3xl"} fontWeight="normal" mb={1}>
-            {t("User Accounts")}
+            {"User Accounts"}
           </Text>
           {/* <CustomFormLabel labelText="Admin Account" /> */}
           <Breadcrumbs
             breadcrumbItems={[
               {
-                title: t("User Accounts"),
+                title: "User Accounts",
                 href: `/adminAccounts`, // Add parameter if needed eg. /generalParameter/?id=123
               },
               {
-                title: t("User Accounts") + " (" + t(mode) + ")",
+                title: "User Accounts" + " (" + mode + ")",
               },
             ]}
           />
@@ -179,7 +175,7 @@ export default function AdminAccountsForm(props: any) {
                         isReadOnly={mode === "VIEW" ? true : false}
                       >
                         {/* <FormLabel>User ID*</FormLabel> */}
-                        <CustomFormLabel labelText={t("User ID")} />
+                        <CustomFormLabel labelText={"User ID"} />
                         <Input
                           placeholder={"Enter User ID"}
                           type="text"
@@ -204,7 +200,7 @@ export default function AdminAccountsForm(props: any) {
                         isReadOnly={mode === "VIEW" ? true : false}
                       >
                         {/* <FormLabel>Name*</FormLabel> */}
-                        <CustomFormLabel labelText={t("Name")} />
+                        <CustomFormLabel labelText={"Name"} />
                         <Input
                           placeholder={"Enter Name"}
                           type="text"
@@ -228,7 +224,7 @@ export default function AdminAccountsForm(props: any) {
                           }
                         >
                           {/* <FormLabel>Password*</FormLabel> */}
-                          <CustomFormLabel labelText={t("Password")} />
+                          <CustomFormLabel labelText={"Password"} />
                           <Input
                             placeholder={"Enter Password"}
                             type="text"
@@ -251,7 +247,7 @@ export default function AdminAccountsForm(props: any) {
                             Boolean(formik.touched.psusrrol)
                           }
                         >
-                          <FormLabel>{t("User Role")}</FormLabel>
+                          <FormLabel>{"User Role"}</FormLabel>
                           <Select
                             placeholder="Please Select User Role"
                             value={formik.values.psusrrol}
@@ -286,7 +282,7 @@ export default function AdminAccountsForm(props: any) {
                         isReadOnly={mode === "VIEW" ? true : false}
                       >
                         {/* <FormLabel>Contact Number*</FormLabel> */}
-                        <CustomFormLabel labelText={t("Contact Number")} />
+                        <CustomFormLabel labelText={"Contact Number"} />
                         <Input
                           placeholder={"Enter Contact Number"}
                           type="text"
@@ -310,7 +306,7 @@ export default function AdminAccountsForm(props: any) {
                         isReadOnly={mode === "VIEW" ? true : false}
                       >
                         {/* <FormLabel>Email Address*</FormLabel> */}
-                        <CustomFormLabel labelText={t("Email Address")} />
+                        <CustomFormLabel labelText={"Email Address"} />
                         <Input
                           placeholder={"Enter Email Address"}
                           type="text"
@@ -334,7 +330,7 @@ export default function AdminAccountsForm(props: any) {
                           }
                         >
                           {/* <FormLabel>User Role*</FormLabel> */}
-                          <CustomFormLabel labelText={t("User Role")} />
+                          <CustomFormLabel labelText={"User Role"} />
                           <Select
                             placeholder="Please Select User Role"
                             value={formik.values.psusrrol}
@@ -365,7 +361,7 @@ export default function AdminAccountsForm(props: any) {
                           }
                         >
                           {/* <FormLabel>Status*</FormLabel> */}
-                          <CustomFormLabel labelText={t("Status")} />
+                          <CustomFormLabel labelText={"Status"} />
                           <Select
                             placeholder="Please Select Status"
                             value={formik.values.psusrsts}
@@ -391,94 +387,6 @@ export default function AdminAccountsForm(props: any) {
                       )}
                     </Box>
                   </div>
-                </Flex>
-                <Flex gap={6} flexDir={"column"}>
-                  <FormControl
-                    id="psisagnt"
-                    isInvalid={
-                      Boolean(formik.errors.psisagnt) &&
-                      Boolean(formik.touched.psisagnt)
-                    }
-                  >
-                    <FormLabel>{t("Is Agent")}?</FormLabel>
-                    <RadioGroup
-                      name="psisagnt"
-                      value={formik.values.psisagnt}
-                      onChange={(value) =>
-                        formik.handleChange({
-                          target: { value, name: "psisagnt" },
-                        })
-                      }
-                      pt={1}
-                    >
-                      <Stack gap={3} direction="row">
-                        <Radio value="Y">{t("Yes")}</Radio>
-                        <Radio value="N">{t("No")}</Radio>
-                      </Stack>
-                    </RadioGroup>
-                  </FormControl>
-                  {formik.values.psisagnt != "N" && (
-                    <>
-                      {/* <FormControl
-                        id="psaplaid"
-                        isInvalid={
-                          Boolean(formik.errors.psaplaid) &&
-                          Boolean(formik.touched.psaplaid)
-                        }
-                        isReadOnly={mode === "VIEW" ? true : false}
-                      >
-                        <FormLabel>Agent ID</FormLabel>
-                        <Input
-                          placeholder={"Enter Agent ID"}
-                          type="text"
-                          name="psaplaid"
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          value={formik.values.psaplaid}
-                          //isDisabled={mode === "EDIT" ? true : false}
-                          isDisabled={mode === "VIEW" ? true : false}
-                        />
-                        {formik.errors.psaplaid && (
-                          <FormErrorMessage>
-                            {formik.errors.psaplaid}
-                          </FormErrorMessage>
-                        )}
-                      </FormControl> */}
-                      <FormControl
-                        id="psentuid"
-                        isInvalid={
-                          Boolean(formik.errors.psentuid) &&
-                          Boolean(formik.touched.psentuid)
-                        }
-                      >
-                        <FormLabel>{t("Entity ID")}</FormLabel>
-                        <Select
-                          placeholder="Please Select Entity"
-                          value={formik.values.psentuid}
-                          onChange={formik.handleChange}
-                          onBlur={formik.handleBlur}
-                          isDisabled={mode === "VIEW" ? true : false}
-                        >
-                          {Array.isArray(entities) &&
-                            entities
-                              ?.filter((ent: any) => !id || ent.psentuid !== id)
-                              .map((option: any) => (
-                                <option
-                                  key={option.psentuid}
-                                  value={option.psentuid}
-                                >
-                                  {option.psentuid + " - " + option.psentnme}
-                                </option>
-                              ))}
-                        </Select>
-                        {formik.errors.psentuid && (
-                          <FormErrorMessage>
-                            {formik.errors.psentuid}
-                          </FormErrorMessage>
-                        )}
-                      </FormControl>
-                    </>
-                  )}
                 </Flex>
               </Flex>
             </Card>

@@ -7,10 +7,8 @@ import Colors from "@app/constants/Colors";
 import { AiOutlineLeft } from "react-icons/ai";
 import { IoAdd, IoSave } from "react-icons/io5";
 import { LinkIcon } from "@chakra-ui/icons";
-import { useTranslation } from "next-i18next";
 
 export default function Buttons(props: ButtonsDefaultProps) {
-  const { t } = useTranslation("app");
   const router = useRouter();
   const { 
     buttonDefaultType, 
@@ -156,7 +154,7 @@ export default function Buttons(props: ButtonsDefaultProps) {
           sx={{ _hover: { backgroundColor: hoverBackgroundColor, color: hoverColor } }}
           {...rest}
         >
-          {t(text)}
+          {text}
         </Button>  
       )
     }

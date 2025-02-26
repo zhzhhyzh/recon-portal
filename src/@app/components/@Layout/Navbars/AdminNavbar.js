@@ -22,10 +22,8 @@ import AdminNavbarLinks from "./AdminNavbarLinks";
 import { useBoolean } from '@chakra-ui/react'
 import { setSideBarShowHide, selectShowHide } from "@app/redux/app/slice";
 import { useAppDispatch, useAppSelector } from "@app/hooks/useRedux";
-import { useTranslation } from "next-i18next";
 
 export default function AdminNavbar(props) {
-  const { t } = useTranslation("app");
   const dispatch = useAppDispatch()
   const [scrolled, setScrolled] = useState(false);
   const { variant, children, fixed, breadcrumbs, brandText, onOpen, userName, ...rest } =
@@ -144,7 +142,7 @@ export default function AdminNavbar(props) {
           />
         </Flex>
         <Box mb={{ sm: "8px", md: "0px" }}>
-          <Text>{t(`Good ${daySession()}`)}, {userName}</Text>
+          <Text>{`Good ${daySession()}`}, {userName}</Text>
           {/* <Text fontSize={"xl"} fontWeight="medium" mb={1}>
             {brandText}
           </Text>

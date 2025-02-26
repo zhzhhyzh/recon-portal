@@ -14,22 +14,18 @@ import Layout from "@app/components/@Layout/Layout";
 import Head from "next/head";
 
 import { RouteGuard } from "@app/components/RouteGuard";
-import { appWithTranslation } from "next-i18next";
 
-export default appWithTranslation(function App({
-  Component,
-  pageProps,
-}: AppProps) {
+export default function App({ Component, pageProps }: AppProps) {
   return (
     <Provider store={store}>
       <RouteGuard>
         <Layout>
           <Head>
-            <title>Go-Lender</title>
+            <title>Go-Recon</title>
           </Head>
           <Component {...pageProps} />
         </Layout>
       </RouteGuard>
     </Provider>
   );
-});
+}

@@ -7,34 +7,15 @@ import accessibility from "./accessibility/slice";
 import functions from "./functions/slice";
 import generalParam from "./generalParam/slice";
 import adminAccounts from "./adminAccounts/slice";
-import prodCodes from "./prodCode/slice";
-import prodFees from "./prodFee/slice";
 import tranCodes from "./tranCode/slice";
-import roleCodes from "./role/slice";
-import credAppLims from "./credAppLim/slice";
-import queue from "./queue/slice";
-import activity from "./queue/slice";
-import activityAct from "./queue/slice";
-import glas from "./gla/slice";
-import taxCodes from "./taxCode/slice";
-import activityChk from "./queue/slice";
 
-import workgroup from "./workgroup/slice";
-import workgroupuser from "./workgroupuser/slice";
-import product from "./product/slice";
 import passwordPolicy from "./passwordPolicy/slice";
 import backupDatabase from "./backup/slice";
-import feeCode from "./feeCode/slice";
-import application from "./application/slice";
-import pappar from "./pappar/slice";
 
 import fileManagement from "./fileManage/slice";
 import tableKey from "./tableKey/slice";
-import entity from "./entity/slice";
 import checkerMaker from "./checkerMaker/slice";
 import request from "./request/slice";
-import loancalculator from "./loanCalculator/slice";
-import loanAccount from "./accountManagement/slice";
 
 import testReceiver from "./testReceiver/slice";
 import notificationTemplate from "./notificationtemplate/slice";
@@ -51,8 +32,6 @@ import pushParam from "./pshprm/slice";
 import omnisendReport from "./omnisendReport/slice";
 import reports from './reports/slice';
 import rewards from './reports/slice';
-import myInbox from './myInbox/slice';
-import entityBanks from './entityBanks/slice';
 
 export function makeStore() {
   return configureStore({
@@ -64,32 +43,13 @@ export function makeStore() {
       functions,
       generalParam,
       adminAccounts,
-      prodCodes,
-      queue,
-      activity,
-      activityAct,
-      activityChk,
-      pappar,
-      workgroup,
-      workgroupuser,
-      product,
-      prodFees,
-      glas,
-      taxCodes,
       tranCodes,
-      roleCodes,
-      credAppLims,
       fileManagement,
       tableKey,
       passwordPolicy,
       backupDatabase,
-      feeCode,
-      application,
-      entity,
       checkerMaker,
       request,
-      loancalculator,
-      loanAccount,
       testReceiver,
       notificationTemplate,
       scheduleDetail,
@@ -105,8 +65,6 @@ export function makeStore() {
       omnisendReport,
       reports,
       rewards,
-      myInbox,
-      entityBanks,
     },
   });
 }

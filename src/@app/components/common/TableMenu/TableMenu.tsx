@@ -18,10 +18,8 @@ import { useAppDispatch } from "@app/hooks/useRedux";
 import { setBreadcrumbsInfo } from "@app/redux/app/slice";
 import { BreadcrumbItemType } from "antd/es/breadcrumb/Breadcrumb";
 import { FiMoreVertical } from "react-icons/fi";
-import { useTranslation } from "next-i18next";
 
 export default function TableMenu(props: TableMenuDefaultProps) {
-  const { t } = useTranslation("app");
   const router = useRouter();
   const dispatch = useAppDispatch();
 
@@ -57,7 +55,7 @@ export default function TableMenu(props: TableMenuDefaultProps) {
   let items: MenuProps["items"] = generateMenuList(props.menus);
 
   return (
-    <Tooltip title={t("More")} arrow={false} placement="bottom">
+    <Tooltip title={"More"} arrow={false} placement="bottom">
       <Dropdown menu={{ items }} trigger={["click"]}>
         <Space>
           <Button size="small" type="link" icon={<FiMoreVertical size={18} style={{ display: "flex", marginTop: "5px"}} />} />

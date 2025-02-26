@@ -31,13 +31,11 @@ import { setSideBarShowHide, selectShowHide } from "@app/redux/app/slice";
 import { Dropdown } from "antd";
 import Spacing from "@app/constants/Spacing";
 import { BsChevronRight } from "react-icons/bs";
-import { useTranslation } from "next-i18next";
 // import { NavLink, useLocation } from "react-router-dom";
 
 // this function creates the links and collapses that appear in the sidebar (left menu)
 
 const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
-  const { t } = useTranslation(["menu"]);
   // to check for active links and opened collapses
   let router = useRouter();
   const dispatch = useAppDispatch();
@@ -98,7 +96,7 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
             pe={paddingStartEnd}
             mb={2}
           >
-            {t(props?.group)}
+            {props?.group}
           </Text>
         )}
         {props?.children.map((cProps, index) => (
@@ -263,7 +261,7 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
                                 fontWeight="normal"
                                 className="px-1 py-2"
                               >
-                                {t(cProps.label)}
+                                {cProps.label}
                               </Text>
                             </Link>
                             {cProps?.children?.length > 0 && (
@@ -360,7 +358,7 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
                         fontWeight="normal"
                         textTransform="uppercase"
                       >
-                        {t(props.label)}
+                        {props.label}
                       </Text>
                     </Flex>
                     {props?.children?.length > 0 && (
@@ -437,7 +435,7 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
                         fontWeight="normal"
                         textTransform="uppercase"
                       >
-                        {t(props.label)}
+                        {props.label}
                       </Text>
                     </Flex>
                   </Flex>
@@ -511,7 +509,7 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
                         lineHeight={1}
                         fontWeight="normal"
                       >
-                        {t(item.label)}
+                        {item.label}
                       </Text>
                     </Link>
                     {item?.children?.length > 0 && (
@@ -560,7 +558,7 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
             lineHeight={1}
             fontWeight="normal"
           >
-            {t(props?.label)}
+            {props?.label}
           </Text>
         </Link>
       </Box>
