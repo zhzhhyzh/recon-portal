@@ -69,8 +69,6 @@ const SidebarContent = ({ logoText, routes, sideBarShowHide }) => {
   const paddingStartEnd = "20px";
 
   const createLinks = (routes) => {
-    console.log("Create Links>>>>");
-    console.log("Routes>>>", routes);
     return routes.map((props, key) =>
       props?.group ? (
         <SideBarGroup key={`side-bar-group-${key}`} {...props} />
