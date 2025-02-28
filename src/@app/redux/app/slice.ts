@@ -413,7 +413,7 @@ export const reducerSlice = createSlice({
             const userId = action.payload?.content?.UserID;
             state.token = token;
             state.refresh = token;
-            state.isLogined = action.payload.message?.token ? true : false;
+            state.isLogined = action.payload.message?.token ? true : false; 
             localStorage.setItem('AUTH_TOKEN', token);
             localStorage.setItem('AUTH_REFRESH', refresh);
           }
