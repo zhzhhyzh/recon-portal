@@ -69,7 +69,7 @@ export default function CheckerMakerForm(props: any) {
   // const [ddlData] = useFetchDDL({ code: ["WRKIND"] });
   const [showPassword, setShowPassword] = useState(false);
 
-  const [ddlUserGroup] = useFetchDDLWorkgroups();
+  // const [ddlUserGroup] = useFetchDDLWorkgroups();
 
   const [category, setCategory] = useState();
 
@@ -268,12 +268,12 @@ export default function CheckerMakerForm(props: any) {
                     fontSize: 14,
                   }}
                 >
-                  {Array.isArray(ddlUserGroup) &&
+                  {/* {Array.isArray(ddlUserGroup) &&
                     ddlUserGroup.map((option: any) => (
                       <option key={option.prwrkcde} value={option.prwrkcde}>
                         {option.prwrkdsc}
                       </option>
-                    ))}
+                    ))} */}
                 </Select>
                   {/* <Select
                   placeholder="Please Select User Group"
