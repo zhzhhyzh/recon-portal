@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 
-import CheckerMakerForm from "@app/components/forms/CheckerMaker/CheckerMakerForm";
+import InboxForm from "@app/components/forms/Inbox/InboxForm";
 
 export default function Detail() {
   const router = useRouter();
@@ -11,10 +11,10 @@ export default function Detail() {
   return (
     <>
       {id && id !== "undefined" ? (
-        <CheckerMakerForm id={id} mode={mode} />
+        <InboxForm id={id} mode={mode} />
       ) : (
         mode && mode === "ADD" &&
-          <CheckerMakerForm id={null} mode={mode} />
+          <InboxForm id={null} mode={mode} />
       )}
     </>
   );

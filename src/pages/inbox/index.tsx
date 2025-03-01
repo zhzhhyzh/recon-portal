@@ -195,7 +195,7 @@ export default function ReconPage() {
                          sx={{ _hover: { backgroundColor: Colors.PRIMARY, color: Colors.BACKGROUND } }}
                          icon={<BsPencil />}
                          aria-label={"edit"}
-                         onClick={() => goEdit(record?.id)}
+                         onClick={() => goEdit(record?.key)}
                        />
                      </Tooltip>
                      
