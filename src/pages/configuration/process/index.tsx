@@ -342,14 +342,20 @@ export default function TranCodePage() {
               base: 0,
               md: Spacing.containerPx,
             }}
+            gap={4}
           >
+              <Buttons
+                  buttonDefaultType={"BACK"} onclick={() => router.back()}
+                />
             {
               // (homeData?.access && checkAccessMatrix(homeData?.access, accessType.TRANCODE_ADD)) && (
                 <Buttons
                   buttonDefaultType={"ADD"} onclick={() => goAdd()}
                 />
+                
               // )
             }
+          
           </Box>
         </Flex>
         <Card p={1} mt={4}>
