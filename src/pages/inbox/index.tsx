@@ -66,7 +66,7 @@ import SubHeader from "@app/components/common/Header/SubHeader";
 export default function ReconPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { sendRequest, loading } = useApi({ title: "Recon Proccessing" });
+  const { sendRequest, loading } = useApi({ title: "Inbox" });
   const homeData = useAppSelector(selectHome);
   const [tempFromDate, setTempFromDate] = useState<any>();
   const [tempToDate, setTempToDate] = useState<any>();
@@ -355,11 +355,11 @@ export default function ReconPage() {
         <Flex justifyContent={"space-between"} pl={4} pr={4} pt={4}>
           <Flex direction={"column"} alignSelf={"center"}>
             <Text fontSize={"3xl"} fontWeight="normal" mb={1}>
-              My Inbox
+              My Inbox Listing
             </Text>
             <Breadcrumbs breadcrumbItems={[
               {
-                title: "My Inbox",
+                title: "My Inbox Listing",
                 // href: '/memberProfile'
               },
 
