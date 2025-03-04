@@ -1,5 +1,6 @@
 // Chakra imports
 import Colors from "@app/constants/Colors";
+import { useRef } from "react";
 import {
   Box,
   Flex,
@@ -40,13 +41,13 @@ import Card from "@app/components/common/Card/Card";
 
 import { formatDate } from "@app/utils/DateUtils";
 import Table from "@app/components/common/Table/Table";
-import { IoAdd, IoTrash, IoWarningOutline } from "react-icons/io5";
+import { IoAdd, IoTrash, IoWarningOutline, IoDownload } from "react-icons/io5";
 import { FiMoreVertical } from "react-icons/fi";
 import { AiFillEye } from "react-icons/ai";
 import { IoMdArchive } from "react-icons/io";
 import { useAppDispatch, useAppSelector } from "@app/hooks/useRedux";
 import { closeGlobalModal, openGlobalModal, refreshTable, selectHome } from "@app/redux/app/slice";
-import {  Upload, message, UploadFile, Typography } from 'antd';
+import { Upload, message, UploadFile, Typography } from 'antd';
 
 import { showModal } from "@app/helpers/modalHelper";
 import { useRouter } from "next/router";
@@ -66,6 +67,14 @@ import Breadcrumbs from "@app/components/common/Breadcrumbs/Breadcrumbs";
 import { MdLockReset } from "react-icons/md";
 const { Dragger } = Upload;
 
+import {
+  AlertDialog,
+  AlertDialogBody,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogContent,
+  AlertDialogOverlay
+} from "@chakra-ui/react";
 export default function TranCodePage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -73,6 +82,7 @@ export default function TranCodePage() {
   const homeData = useAppSelector(selectHome);
   const [from, setFrom] = useState();
   const [to, setTo] = useState();
+  const [isDownloadOpen, setDownloadOpen] = useState(false);
   //sample code how to use this hook
   // const [tableData, refreshFn, totalRecords, extra] = useFetchTranCodes({});
   // const [ddlData] = useFetchDDL({ code: ["GTCAT"] });
@@ -86,7 +96,7 @@ export default function TranCodePage() {
       psjrndcn: "xxxx_2.pdf",
       psjrnsts: "C - Completed",
       psjrnscc: 200,
-      psjrnfai:3,
+      psjrnfai: 3,
     },
     {
       key: "2",
@@ -123,12 +133,25 @@ export default function TranCodePage() {
   const [classificationType, setClassificationType] = useState("");
   const [reportFile, setReportFile] = useState<File | null>(null);
   const [selectedPushFile, setSelectedPushFile] = useState<
-  UploadFile<UploadedFile>[]
->([]);
- 
+    UploadFile<UploadedFile>[]
+  >([]);
+
 
   const dummyReq = async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
+  };
+  const cancelRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleDownload = (id: any) => {
+    const fileName = id == 1 ? "xxxx_2.csv" : "xxxx_1.csv"
+    const fileUrl = id == 1 ? "/journal/xxxx_2.csv" : "/journal/xxxx_1.csv"; 
+    const link = document.createElement("a");
+    link.href = fileUrl;
+    link.setAttribute("download", fileName); 
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setDownloadOpen(false);
   };
 
   const columns: any[] = [
@@ -170,12 +193,51 @@ export default function TranCodePage() {
       render: (_: any, record: any) => (
         <Flex justifyContent="flex-end">
           <Space size="small">
-            <IconButton
-              // colorScheme={"blue"}
-              icon={<IoMdArchive />}
-              aria-label={"view"}
-              onClick={onOpen}
-            />
+            <Tooltip label='Download' fontSize='sm'>
+              <IconButton
+                variant="outline"
+                size="sm"
+                borderRadius={2}
+                colorScheme="blue"
+                sx={{ _hover: { backgroundColor: "blue.500", color: "white" } }}
+                icon={<IoDownload />}
+                aria-label="Download CSV"
+                onClick={() => { setDownloadOpen(true) }}
+              />
+            </Tooltip>
+
+            <AlertDialog
+              isOpen={isDownloadOpen}
+              leastDestructiveRef={cancelRef}
+              onClose={() => setDownloadOpen(false)} 
+              
+            >
+              <AlertDialogOverlay>
+                <AlertDialogContent
+                 maxW="400px" // Optional: Adjusts width
+                 mx="auto" // Centers horizontally
+                 margin={"20%"}>
+                  <AlertDialogHeader fontSize="lg" fontWeight="bold">
+                    Confirm Download
+                  </AlertDialogHeader>
+
+                  <AlertDialogBody>
+                    Are you sure you want to download the file?
+                  </AlertDialogBody>
+
+                  <AlertDialogFooter>
+                    <Button ref={cancelRef} onClick={() => setDownloadOpen(false)}>
+                      Cancel
+                    </Button>
+                    <Button colorScheme="blue" onClick={handleDownload} ml={3}>
+                      Yes, Download
+                    </Button>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialogOverlay>
+            </AlertDialog>
+
+
             <Modal isOpen={isOpen} onClose={onClose} isCentered>
               <ModalOverlay />
               <ModalContent>
@@ -215,46 +277,46 @@ export default function TranCodePage() {
                   {/* Report Document Uploader */}
                   <FormControl>
                     <FormLabel>Report Document</FormLabel>
-                      <Dragger
+                    <Dragger
 
-                        name="file"
-                        listType="picture"
-                        style={{ marginBottom: 10 }}
-                        fileList={selectedPushFile}
-                        onChange={(e) => handleFileUpload(e)}
-                        customRequest={dummyReq}
-                        itemRender={(originNode, file, fileList, action) => {
-                          const isImage = /\.(jpg|jpeg|png|gif|bmp)$/.test(file.name);
+                      name="file"
+                      listType="picture"
+                      style={{ marginBottom: 10 }}
+                      fileList={selectedPushFile}
+                      onChange={(e) => handleFileUpload(e)}
+                      customRequest={dummyReq}
+                      itemRender={(originNode, file, fileList, action) => {
+                        const isImage = /\.(jpg|jpeg|png|gif|bmp)$/.test(file.name);
 
-                          return (
-                            <Space
-                              direction="horizontal"
-                              style={{
-                                backgroundColor: "white",
-                                width: "100%",
-                                padding: "10px",
-                                borderRadius: "10px",
-                                border: "1px solid lightgray",
-                                justifyContent: "space-between",
-                              }}
-                            >
-                              <Space size="middle">
-                                {file.thumbUrl && isImage ? (
-                                  <Image width={60} src={file.thumbUrl} />
-                                ) : (
-                                  <FileOutlined
-                                    style={{
-                                      marginBottom: "7px",
-                                      width: "60px",
-                                      color: "gray",
-                                    }}
-                                  />
-                                )}
-                                <Typography.Text style={{ alignSelf: "flex-start" }}>
-                                  {file.name}
-                                </Typography.Text>
-                              </Space>
-                              {/* <Space style={{ alignSelf: "flex-end" }} size="small">
+                        return (
+                          <Space
+                            direction="horizontal"
+                            style={{
+                              backgroundColor: "white",
+                              width: "100%",
+                              padding: "10px",
+                              borderRadius: "10px",
+                              border: "1px solid lightgray",
+                              justifyContent: "space-between",
+                            }}
+                          >
+                            <Space size="middle">
+                              {file.thumbUrl && isImage ? (
+                                <Image width={60} src={file.thumbUrl} />
+                              ) : (
+                                <FileOutlined
+                                  style={{
+                                    marginBottom: "7px",
+                                    width: "60px",
+                                    color: "gray",
+                                  }}
+                                />
+                              )}
+                              <Typography.Text style={{ alignSelf: "flex-start" }}>
+                                {file.name}
+                              </Typography.Text>
+                            </Space>
+                            {/* <Space style={{ alignSelf: "flex-end" }} size="small">
                                 {fileList.some(
                                   (item) =>
                                     item.uid === file.uid && (item as ExtendedUploadFile).fileStatus === "old"
@@ -294,22 +356,22 @@ export default function TranCodePage() {
                                   />
                                 </Tooltip>
                               </Space> */}
-                            </Space>
-                          );
-                        }}
-                      >
-                        <Flex flexDirection="column" pb={6} alignItems="center">
-                          <Text fontSize="md" fontWeight="bold">
-                            Drop image here
-                          </Text>
-                          <Text>or click to upload</Text>
-                        </Flex>
-                      </Dragger>
+                          </Space>
+                        );
+                      }}
+                    >
+                      <Flex flexDirection="column" pb={6} alignItems="center">
+                        <Text fontSize="md" fontWeight="bold">
+                          Drop image here
+                        </Text>
+                        <Text>or click to upload</Text>
+                      </Flex>
+                    </Dragger>
                   </FormControl>
                 </ModalBody>
 
                 <ModalFooter>
-                  
+
                   <Button colorScheme="blue" onClick={() => console.log(reportType, classificationType, reportFile)}>
                     Submit
                   </Button>
@@ -499,11 +561,11 @@ export default function TranCodePage() {
             }}
           >
             {
-              (homeData?.access && checkAccessMatrix(homeData?.access, accessType.TRANCODE_ADD)) && (
-                <Buttons
-                  buttonDefaultType={"ADD"} onclick={() => goAdd()}
-                />
-              )
+              // (homeData?.access && checkAccessMatrix(homeData?.access, accessType.TRANCODE_ADD)) && (
+              <Buttons
+                buttonDefaultType={"ADD"} onclick={onOpen}
+              />
+              // )
             }
           </Box>
         </Flex>
@@ -603,6 +665,8 @@ const RemoveDetail = (item: string, itemDesc: string) => {
     </Box>
   )
 };
+
+
 
 interface UploadedFile {
   uid: string;

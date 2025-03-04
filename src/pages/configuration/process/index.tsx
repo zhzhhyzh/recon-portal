@@ -69,7 +69,7 @@ const { Dragger } = Upload;
 export default function TranCodePage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { sendRequest, loading } = useApi({ title: "Recon Process Configuration Testing" });
+  const { sendRequest, loading } = useApi({ title: "Recon Process Configuration" });
   const homeData = useAppSelector(selectHome);
   const [from, setFrom] = useState();
   const [to, setTo] = useState();
@@ -80,21 +80,21 @@ export default function TranCodePage() {
   // const [ddlData] = useFetchDDL({ code: ["TRNSDORC", "TRNSAFFCD"] });
   const tableData = [
     {
-      key: "1",
+      id: "1",
       pscfgnme: "1",
       pscfgtyp: "Data Mapping",
       pscfgsts: "Yes",
       crtusr: "Chia",
     },
     {
-      key: "2",
+      id: "2",
       pscfgnme: "2",
       pscfgtyp: "Compare Data",
       pscfgsts: "Yes",
       crtusr: "Lee",
     },
     {
-      key: "3",
+      id: "3",
       pscfgnme: "3",
       pscfgtyp: "Generate Journal",
       pscfgsts: "Yes",
@@ -276,7 +276,7 @@ export default function TranCodePage() {
 
   function goAdd() {
     router.push({
-      pathname: "/configuration/Detail",
+      pathname: "/configuration/process/Detail",
       query: {
         id: "",
         mode: "ADD"
@@ -286,7 +286,7 @@ export default function TranCodePage() {
 
   function goEdit(id: string) {
     router.push({
-      pathname: "/configuration/Detail",
+      pathname: "/configuration/process/Detail",
       query: {
         id: id,
         mode: "EDIT"
@@ -296,7 +296,7 @@ export default function TranCodePage() {
 
   function goView(id: string) {
     router.push({
-      pathname: "/configuration/Detail",
+      pathname: "/configuration/process/Detail",
       query: {
         id: id,
         mode: "VIEW"
@@ -322,16 +322,16 @@ export default function TranCodePage() {
         <Flex justifyContent={"space-between"} pl={4} pr={4} pt={4}>
           <Flex direction={"column"} alignSelf={"center"}>
             <Text fontSize={"3xl"} fontWeight="normal" mb={1}>
-              Recon Process Configuration Testing
+              Recon Process Configuration
             </Text>
             <Breadcrumbs breadcrumbItems={[
               {
                 href: "/configuration/",
-                title: "Recon Configuration Testing"
+                title: "Recon Configuration"
               },
 
               {
-                title: "Recon Process Configuration Testing"
+                title: "Recon Process Configuration"
               },
             ]} />
           </Flex>

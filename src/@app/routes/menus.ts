@@ -44,11 +44,18 @@ export const menus: Array<NavItem> = [
         icon: CiMail ,
       },
       {
+        label: "Recon Journal",
+        href: "/journal",
+        root: "Recon Journal",
+        icon: CiMail,
+      },
+      {
         label: "Recon Processing",
         href: "/reconProcessing",
         root: "Recon Processing",
         icon: CiMail,
       },
+     
     ],
   },
   {
@@ -107,6 +114,11 @@ export const menus: Array<NavItem> = [
                 ],
               },
             ],
+          },
+          {
+            label: "Recon Configuration",
+            href: "/configuration",
+            // permissions: [accessType.TRCV_VIEW],
           },
           {
             label: "System",
@@ -170,6 +182,7 @@ export const menus: Array<NavItem> = [
                 href: "/testReceiver",
                 permissions: [accessType.TRCV_VIEW],
               },
+              
               {
                 label: "Push Notification Control",
                 href: "/pushNotificationParam",
