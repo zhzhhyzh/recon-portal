@@ -764,6 +764,8 @@ flex={1}
 
                   <FormControl
                     id="match"
+
+                    isDisabled
                     isInvalid={Boolean(formik.errors.match) && Boolean(formik.touched.match)}
                   >
                     <CustomFormLabel labelText="Matching %" />
