@@ -31,7 +31,7 @@ import { IoAdd, IoDownload, IoTrash, IoWarningOutline } from "react-icons/io5";
 import { FiMoreVertical } from "react-icons/fi";
 import { AiFillEye } from "react-icons/ai";
 import { useAppDispatch, useAppSelector } from "@app/hooks/useRedux";
-import { closeGlobalModal, openGlobalModal, refreshTable, selectHome } from "@app/redux/app/slice";
+import { closeGlobalModal, download, openGlobalModal, refreshTable, selectHome } from "@app/redux/app/slice";
 
 import { showModal } from "@app/helpers/modalHelper";
 import { useRouter } from "next/router";
@@ -98,6 +98,17 @@ export default function ReconPage() {
     submittedBy: "Submitted By 3",
   },
   ]
+ async function triggerDownload(filename: any) {
+    const { success } = await sendRequest({
+      fn: download({filename}),
+    });
+
+    // dispatch(refreshTable());
+    // downloadFile("backup/download", {
+    //     filename: row.filename,
+    //     t: new Date().getTime()
+    // }, row.filename)
+}
 
   //sample code how to use this hook
   // const [tableData, refreshFn, totalRecords, extra] = useFetchCheckerMakers();
@@ -176,7 +187,7 @@ export default function ReconPage() {
                 sx={{ _hover: { backgroundColor: Colors.PRIMARY, color: Colors.BACKGROUND } }}
                 icon={<IoDownload />}
                 aria-label={"edit"}
-                onClick={() => goEdit(record?.id, record?.pscmkcde)}
+                onClick={() => triggerDownload(record?.documentName)}
               />
             </Tooltip>
             {/*                 
