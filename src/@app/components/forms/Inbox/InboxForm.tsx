@@ -96,6 +96,7 @@ export default function CheckerMakerForm(props: any) {
     status: "",
     document: "",
     date: "",
+    salesAmount: "",
     // pscmkgrpdsc: "",
     salesRef: "",
     amount: 0,
@@ -500,8 +501,8 @@ export default function CheckerMakerForm(props: any) {
                 Boolean(formik.touched.date)
               }
             >
-              <FormLabel>Date</FormLabel>
-              <DatePicker
+                <CustomFormLabel labelText="Date"/>
+                <DatePicker
                 id="date"
                 name="date"
                 style={{ width: "100%" }}
@@ -557,6 +558,14 @@ export default function CheckerMakerForm(props: any) {
                 isInvalid={Boolean(formik.errors.amount) && Boolean(formik.touched.amount)}
               >
                 <CustomFormLabel labelText="Sales Amount" />
+                <Input
+                  type="number"
+                  id="salesAmount"
+                  name="salesAmount"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.salesAmount}
+                />
                 {/* <NumericFormat
       thousandSeparator=","
       decimalScale={2}
@@ -579,7 +588,7 @@ export default function CheckerMakerForm(props: any) {
                   Boolean(formik.touched.salesDate)
                 }
               >
-                <FormLabel>Sales Date</FormLabel>
+                <CustomFormLabel labelText="Sales Date"/>
                 <DatePicker
                   id="salesDate"
                   name="salesDate"
@@ -644,6 +653,7 @@ flex={1}
                 <Flex flexDir="column" flex={1} mt={"-20px"} gap={Spacing.gap}>
 
                   <FormControl
+                  disabled
                     id="salesRef"
                     isInvalid={Boolean(formik.errors.salesRef) && Boolean(formik.touched.salesRef)}
                   >
@@ -662,10 +672,20 @@ flex={1}
                     )}
                   </FormControl>
                   <FormControl
+                                    disabled
+
                     id="amount"
                     isInvalid={Boolean(formik.errors.amount) && Boolean(formik.touched.amount)}
                   >
                     <CustomFormLabel labelText="Sales Amount" />
+                    <Input
+                  type="number"
+                  id="salesAmount"
+                  name="salesAmount"
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.salesAmount}
+                />
                     {/* <NumericFormat
       thousandSeparator=","
       decimalScale={2}
@@ -682,14 +702,16 @@ flex={1}
                     )}
                   </FormControl>
                   <FormControl
+                                    disabled
+
                     id="salesDate"
                     isInvalid={
                       Boolean(formik.errors.salesDate) &&
                       Boolean(formik.touched.salesDate)
                     }
                   >
-                    <FormLabel>Sales Date</FormLabel>
-                    <DatePicker
+                <CustomFormLabel labelText="Sales Date"/>
+                <DatePicker
                       id="salesDate"
                       name="salesDate"
                       style={{ width: "100%" }}
@@ -718,6 +740,8 @@ flex={1}
                       Boolean(formik.errors.entity) &&
                       Boolean(formik.touched.entity)
                     }
+                    disabled
+
                     isReadOnly={mode !== "ADD" ? true : false}
                   >
 
