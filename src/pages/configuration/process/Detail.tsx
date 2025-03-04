@@ -11,10 +11,10 @@ export default function Detail() {
     <>
       {
         id && id !== "undefined" ? (
-          <ConfigurationForm id={id} mode={mode} />
+          <ConfigurationForm  />
       ) : (
         mode && mode === "ADD" &&
-          <ConfigurationForm id={null} mode={mode} />
+          <ConfigurationForm  />
       )}
     </>
   );
