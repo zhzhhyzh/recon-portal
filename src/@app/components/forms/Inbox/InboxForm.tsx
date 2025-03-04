@@ -653,7 +653,7 @@ flex={1}
                 <Flex flexDir="column" flex={1} mt={"-20px"} gap={Spacing.gap}>
 
                   <FormControl
-                  disabled
+                  isDisabled
                     id="salesRef"
                     isInvalid={Boolean(formik.errors.salesRef) && Boolean(formik.touched.salesRef)}
                   >
@@ -672,7 +672,7 @@ flex={1}
                     )}
                   </FormControl>
                   <FormControl
-                                    disabled
+                                    isDisabled
 
                     id="amount"
                     isInvalid={Boolean(formik.errors.amount) && Boolean(formik.touched.amount)}
@@ -702,7 +702,7 @@ flex={1}
                     )}
                   </FormControl>
                   <FormControl
-                                    disabled
+                                    isDisabled
 
                     id="salesDate"
                     isInvalid={
@@ -740,8 +740,7 @@ flex={1}
                       Boolean(formik.errors.entity) &&
                       Boolean(formik.touched.entity)
                     }
-                    disabled
-
+                    isDisabled
                     isReadOnly={mode !== "ADD" ? true : false}
                   >
 
