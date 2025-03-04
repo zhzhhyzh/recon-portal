@@ -1,4 +1,4 @@
-import ConfigurationForm from "@app/components/forms/Configuration/ConfigurationProcessForm";
+import ConfigurationForm from "@app/components/forms/Configuration/ConfigurationForm";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 

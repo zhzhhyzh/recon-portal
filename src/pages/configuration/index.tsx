@@ -80,21 +80,21 @@ export default function TranCodePage() {
   // const [ddlData] = useFetchDDL({ code: ["TRNSDORC", "TRNSAFFCD"] });
   const tableData = [
     {
-      key: "1",
+      id: "1",
       pscfgnme: "IPay",
       pscfgtyp: "Entity A",
       pscfgsts: "Yes",
       crtusr: "Chia",
     },
     {
-      key: "2",
+      id: "2",
       pscfgnme: "Maybank",
       pscfgtyp: "Entity B",
       pscfgsts: "No",
       crtusr: "Lee",
     },
     {
-      key: "2",
+      id: "3",
       pscfgnme: "RHB Bank",
       pscfgtyp: "Type B",
       pscfgsts: "Yes",
@@ -347,11 +347,11 @@ export default function TranCodePage() {
             }}
           >
             {
-              (homeData?.access && checkAccessMatrix(homeData?.access, accessType.TRANCODE_ADD)) && (
+              // (homeData?.access && checkAccessMatrix(homeData?.access, accessType.TRANCODE_ADD)) && (
                 <Buttons
                   buttonDefaultType={"ADD"} onclick={() => goAdd()}
                 />
-              )
+              // )
             }
           </Box>
         </Flex>
