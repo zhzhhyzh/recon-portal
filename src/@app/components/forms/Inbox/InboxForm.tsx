@@ -22,7 +22,7 @@ import {
 } from "@chakra-ui/react";
 // assets
 import React, { useEffect, useState, CSSProperties } from "react";
-import { NumericFormat } from "react-number-format";
+// import { NumericFormat } from "react-number-format";
 
 import Spacing from "@app/constants/Spacing";
 
