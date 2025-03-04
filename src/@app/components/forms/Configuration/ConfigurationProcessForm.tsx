@@ -23,7 +23,7 @@ const ReconProcessConfiguration = () => {
     setMappings([...mappings, { source: "", system: "", operation: "" }]);
   };
 
-  const removeMapping = (index) => {
+  const removeMapping = (index:any) => {
     setMappings(mappings.filter((_, i) => i !== index));
   };
 
