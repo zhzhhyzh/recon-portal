@@ -455,7 +455,7 @@ export default function CheckerMakerForm(props: any) {
                 onBlur={formik.handleBlur}
                 placeholder="Please Select Status"
                 // defaultValue={formik.values.pscompln}
-                disabled={mode === "ADD" ? false : true}
+                // disabled={mode === "ADD" ? false : true}
                 value={formik.values.status}
                 style={{
                   fontSize: 14,
