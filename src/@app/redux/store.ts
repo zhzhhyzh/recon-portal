@@ -91,8 +91,7 @@ export function makeStore() {
       // feeCode,
       // application,
       // entity,
-      checkerMaker,
-      request,
+    
       // loancalculator,
       // loanAccount,
       testReceiver,
