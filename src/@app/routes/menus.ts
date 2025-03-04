@@ -28,9 +28,15 @@ export const menus: Array<NavItem> = [
         icon: RiHome5Line,
       },
       {
-        label: "My Inbox",
-        href: "/myInbox",
-        root: "myInbox",
+        label: "Inbox",
+        href: "/inbox",
+        root: "Inbox",
+        icon: CiMail,
+      },
+      {
+        label: "Recon Processing",
+        href: "/reconProcessing",
+        root: "Recon Processing",
         icon: CiMail,
       },
       {
