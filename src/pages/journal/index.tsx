@@ -240,17 +240,18 @@ export default function TranCodePage() {
 
             <Modal isOpen={isOpen} onClose={onClose} isCentered>
               <ModalOverlay />
-              <ModalContent>
+              <ModalContent  >
                 <ModalHeader></ModalHeader>
                 <ModalCloseButton />
 
-                <ModalBody>
-                  <Flex gap={4}>
+                <ModalBody  width={"250px"}  >
+                  <Flex gap={4} >
                     <FormControl mb={4} flex={1}>
                       <FormLabel>Report Type</FormLabel>
                       <Select
                         placeholder="Select report type"
                         value={reportType}
+                        width={"200px"}
                         onChange={(e) => setReportType(e.target.value)}
                       >
                         <option value="financial">Financial Report</option>
@@ -259,9 +260,10 @@ export default function TranCodePage() {
                       </Select>
                     </FormControl>
 
-                    <FormControl mb={4} flex={2}>
+                    <FormControl mb={4} flex={2} >
                       <FormLabel>Classification Type</FormLabel>
                       <Select
+                      width={"195px"}
                         placeholder="Select classification"
                         value={classificationType}
                         onChange={(e) => setClassificationType(e.target.value)}
@@ -275,7 +277,7 @@ export default function TranCodePage() {
 
 
                   {/* Report Document Uploader */}
-                  <FormControl>
+                  <FormControl width={"410px"}>
                     <FormLabel>Report Document</FormLabel>
                     <Dragger
 
@@ -360,11 +362,11 @@ export default function TranCodePage() {
                         );
                       }}
                     >
-                      <Flex flexDirection="column" pb={6} alignItems="center">
-                        <Text fontSize="md" fontWeight="bold">
-                          Drop image here
+                      <Flex flexDirection="column" pb={6} width={"375px"}alignItems="center">
+                        <Text fontSize="md" fontWeight="bold" >
+                          Upload Your Document
                         </Text>
-                        <Text>or click to upload</Text>
+                        <Text>Click to upload</Text>
                       </Flex>
                     </Dragger>
                   </FormControl>
