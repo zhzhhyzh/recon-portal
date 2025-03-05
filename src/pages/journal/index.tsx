@@ -92,7 +92,7 @@ export default function TranCodePage() {
     {
       key: "1",
       psjrnsmd: "2024-07-01",
-      psjrnrtp: "Entity A",
+      psjrnrtp: "ETCM - for Nissan Motor Purchases",
       psjrndcn: "xxxx_2.pdf",
       psjrnsts: "C - Completed",
       psjrnscc: 200,
@@ -101,7 +101,7 @@ export default function TranCodePage() {
     {
       key: "2",
       psjrnsmd: "2024-07-02",
-      psjrnrtp: "Entity B",
+      psjrnrtp: "TCIE - for Trucks",
       psjrndcn: "xxxx_1.csv",
       psjrnsts: "C - Completed",
       psjrnscc: 300,
@@ -111,9 +111,10 @@ export default function TranCodePage() {
 
   const ddlData: Record<string, DDL_TYPES[]> = {
     TRNSDORC: [
-      { prgecode: "001", prgedesc: "Option 1" },
-      { prgecode: "002", prgedesc: "Option 2" },
-      { prgecode: "003", prgedesc: "Option 3" },
+      { prgecode: "ETCM", prgedesc: "for Nissan Motor Purchases" },
+      { prgecode: "TCEC", prgedesc: "for Renault Cars" },
+      { prgecode: "TCIE", prgedesc: "for Trucks" },
+      { prgecode: "TCEAS", prgedesc: "for Workshop Services" },
     ],
     TRNSAFFCD: [
       { prgecode: "A1", prgedesc: "Status A" },
@@ -249,7 +250,7 @@ export default function TranCodePage() {
                     <FormControl mb={4} flex={1}>
                       <FormLabel>Report Type</FormLabel>
                       <Select
-                        placeholder="Select report type"
+                        placeholder="Select Report type"
                         value={reportType}
                         width={"200px"}
                         onChange={(e) => setReportType(e.target.value)}
@@ -591,7 +592,7 @@ export default function TranCodePage() {
                 <Select
                   name="DebitOrCredit"
                   onChange={categoryOnchange}
-                  placeholder="Please Select Report Type"
+                  placeholder="Please Select Recon Type"
                   value={category}
                 >
                   {ddlData?.TRNSDORC?.map((option: DDL_TYPES) => (
