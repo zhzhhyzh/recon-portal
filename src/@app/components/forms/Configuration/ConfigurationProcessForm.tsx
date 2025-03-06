@@ -20,76 +20,114 @@ import Breadcrumbs from "@app/components/common/Breadcrumbs/Breadcrumbs";
 import Spacing from "@app/constants/Spacing";
 
 const ReconProcessConfiguration = () => {
-  const [reportType, setReportType] = useState("ipay"); // Default report type
   const [mappings, setMappings] = useState([
     { source: "ref_num", system: "Reference", operation: "Equal" },
     { source: "pay_amount", system: "Amt", operation: "Greater Than" },
   ]);
 
-  
+
   const router = useRouter();
 
   const InitialData = [
     {
       "name": "IPay",
-      "entity_type": "a",
-
-      "process_name": "Data Mapping",
+      "process_name": "Format Identification",
       "process_seq": 1,
-      "process_type": "Data Mapping",
-      "program_name": "data_mapping",
+      "process_type": "format_identification",
       "report_type": "a",
-      "journal_name":"xxx.csv"
+      "journal_name": "xxx.csv"
 
 
 
     },
     {
       "name": "Maybank",
-      "entity_type": "b",
-
-      "process_name": "Compare Data",
+      "process_name": "Data Mapping",
       "process_seq": 2,
-      "process_type": "Data Matching",
-      "program_name": "data_matching",
+      "process_type": "data_mapping",
       "report_type": "b",
-      "journal_name":"xxx.csv"
+      "journal_name": "xxx.csv"
 
 
 
     },
     {
-      "name": "Journal Generation",
-      "entity_type": "c",
-      "process_name": "Data Mapping",
+      "name": "Data Comparison",
+      "process_name": "Data Comparison",
       "process_seq": 3,
-      "process_type": "Journal Generation",
-      "program_name": "generate_journal",
+      "process_type": "recon_processing",
       "report_type": "c",
-      "journal_name":"xxx.csv"
+      "journal_name": "xxx.csv"
 
 
     },
+    {
+      "name": "IPay",
+      "entity_type": "a",
+
+      "process_name": "Generate Journal",
+      "process_seq": 4,
+      "process_type": "journal_creation",
+      "report_type": "a",
+      "journal_name": "xxx.csv"
+
+
+
+    },
+    {
+      "name": "Maybank",
+
+      "process_name": "Generate Exception Case",
+      "process_seq": 5,
+      "process_type": "exception_case_creation",
+      "report_type": "b",
+      "journal_name": "xxx.csv"
+
+
+
+    },
+
     {
       "name": "",
       "process_name": "",
-      "entity_type": "",
-      "process_seq": 4,
+      "process_seq": 6,
       "process_type": "",
-      "program_name": "",
       "report_type": "",
-      "journal_name":"xxx.csv"
+      "journal_name": "xxx.csv"
 
 
     }
   ]
-  const initialMappings = [
-    { source: "Field A", operation: "Equal", system: "System A" },
-    { source: "Field B", operation: "Greater Than", system: "System B" }
-  ];
 
 
 
+
+  const numberId = Number(router?.query?.id) || 6;
+
+  const [selectedProcess, setSelectedProcess] = useState(
+    InitialData.find((item) => item.process_seq === numberId) || {
+      name: "",
+      entity_type: "",
+      process_name: "",
+      process_seq: 0,
+      process_type: "",
+      program_name: "",
+      report_type: "",
+      journal_name: "",
+    }
+  );
+
+  // ✅ Function to Update Process Details in State
+  const updateProcess = (field: any, value: any) => {
+    setSelectedProcess((prev: any) => ({
+      ...prev,
+      [field]: value
+    }));
+    if (field === "process_type") {
+      setReportType(value);
+    }
+
+  }
   const updateMapping = (index: any, field: any, value: any) => {
     setMappings((prevMappings) =>
       prevMappings.map((mapping, i) =>
@@ -105,19 +143,9 @@ const ReconProcessConfiguration = () => {
   const addMapping = () => {
     setMappings([...mappings, { source: "", operation: "Equal", system: "" }]);
   };
-  const numberId = Number(router?.query?.id) || 4;
-
-  const [selectedProcess, setSelectedProcess] = useState(InitialData.find((item) => item.process_seq === numberId));
-
-  // ✅ Function to Update Process Details in State
-  const updateProcess = (field: any, value: any) => {
-    setSelectedProcess((prev: any) => ({
-      ...prev,
-      [field]: value
-    }));
-  }
 
   const mode = String(router?.query.mode);
+  const [reportType, setReportType] = useState(selectedProcess?.process_type); // Default report type
 
   // const selectedProcess = InitialData.find((item) => item.process_seq === numberId);
 
@@ -180,7 +208,7 @@ const ReconProcessConfiguration = () => {
               />
             </FormControl>
 
-            <FormControl>
+            {/* <FormControl>
               <FormLabel>Report Type</FormLabel>
 
               <Select
@@ -193,7 +221,7 @@ const ReconProcessConfiguration = () => {
                 <option value="b">Entity B</option>
                 <option value="c">Entity C</option>
               </Select>
-            </FormControl>
+            </FormControl> */}
 
             <FormControl>
               <FormLabel>Process Name</FormLabel>
@@ -218,14 +246,17 @@ const ReconProcessConfiguration = () => {
               <Select
                 value={selectedProcess?.process_type || ""}
                 onChange={(e) => updateProcess("process_type", e.target.value)}
-                isDisabled={router.query.mode !== "EDIT"}
               >
-                <option value="">{selectedProcess?.process_type || "Select Process Type"}</option>
+                <option value="">Select Process Type</option>
                 <option value="data_mapping">Data Mapping</option>
+                <option value="format_identification">Format Identification</option>
+                <option value="recon_processing">Recon Processing</option>
+                <option value="journal_creation">Journal Creation</option>
+                <option value="exception_case_creation">Exception Case Creation</option>
               </Select>
             </FormControl>
 
-            <FormControl>
+            {/* <FormControl>
               <FormLabel>Program Name</FormLabel>
               <Select
                 value={selectedProcess?.program_name || ""}
@@ -234,94 +265,150 @@ const ReconProcessConfiguration = () => {
               >
                 <option value="">{selectedProcess?.program_name || "Select Program"}</option>
                 <option value="data_mapping">Data Mapping</option>
+                <option value="format_identification">Format Identification</option>
+                <option value="recon_processing">Recon Processing</option>
+                <option value="journal_creation">Generate Journal</option>
+                <option value="exception_case_creation">Exception Case Creation</option>s
               </Select>
-            </FormControl>
+            </FormControl> */}
 
 
             <FormControl>
-              <FormLabel>Report Type</FormLabel>
-              <Select value={reportType} onChange={(e) => setReportType(e.target.value)} isDisabled={String(router.query.mode) == "EDIT"}>
+              <FormLabel>Source File Folder</FormLabel>
+              <Select value={selectedProcess?.report_type || ""} onChange={(e) => updateProcess("report_type", e.target.value)}>
                 <option value="ipay">IPay</option>
                 <option value="maybank">Maybank</option>
-                <option value="a">Journal Generation</option>
+                <option value="a">Ambank</option>
+                <option value="b">ETCM</option>
+                <option value="c">TCEC</option>
+                <option value="d">TCIE</option>
+                <option value="e">TCEAS</option>
               </Select>
             </FormControl>
           </Grid>
+          {selectedProcess.process_type === "format_identification" && (
+            <Box borderWidth="2px" borderRadius="md" p={4}>
 
-          {reportType == "a" &&
-            <>
-              <FormControl width={"50%"}>
-                <FormLabel>Journal Name</FormLabel>
-                
-                <Input
-                value={selectedProcess?.journal_name || ""}
-                
-                onChange={(e) => updateProcess("journal_name", e.target.value)} />
+            <Grid templateColumns="repeat(1, 1fr)" gap={4} width={"50%"}>
+              <FormControl>
+                <FormLabel>Line Skip</FormLabel>
+                <Input type="number" onChange={(e) => updateProcess("line_skip", e.target.value)} placeholder="Please Enter Line Skip"/>
               </FormControl>
-            </>}
-          {reportType != "a" && (
-            <>
-              {reportType !== "a" && (
-                <Box borderWidth="2px" borderRadius="md" p={4}>
-                  <Grid templateColumns={`repeat(${reportType === "maybank" ? 4 : 3}, 1fr)`} gap={4} alignItems="center">
-                    <FormLabel>Source Field Name</FormLabel>
-                    {reportType === "maybank" && <FormLabel>Operation</FormLabel>}
-                    <FormLabel>System Field Name</FormLabel>
-                    <Box></Box>
-                  </Grid>
-
-                  {mappings.map((mapping, index) => (
-                    <Grid key={index} templateColumns={`repeat(${reportType === "maybank" ? 4 : 3}, 1fr)`} gap={4} mb={2}>
-                      {/* Editable Source Field */}
-                      <Input
-                        value={mapping.source}
-                        onChange={(e) => updateMapping(index, "source", e.target.value)}
-                      />
-
-                      {/* Editable Operation Field (Only for Maybank) */}
-                      {reportType === "maybank" && (
-                        <Select
-                          value={mapping.operation}
-                          onChange={(e) => updateMapping(index, "operation", e.target.value)}
-                        >
-                          <option value="Equal">Equal</option>
-                          <option value="Greater Than">Greater Than</option>
-                        </Select>
-                      )}
-
-                      {/* Editable System Field */}
-                      <Input
-                        value={mapping.system}
-                        onChange={(e) => updateMapping(index, "system", e.target.value)}
-                      />
-
-                      {/* Add/Remove Buttons */}
-                      <Flex>
-                        <IconButton
-                          icon={<MinusIcon />}
-                          colorScheme="red"
-                          onClick={() => removeMapping(index)}
-                          aria-label="Remove field"
-                          mr={2}
-                        />
-                        {index === mappings.length - 1 && (
-                          <IconButton
-                            icon={<AddIcon />}
-                            colorScheme="green"
-                            onClick={addMapping}
-                            aria-label="Add field"
-                          />
-                        )}
-                      </Flex>
-                    </Grid>
-                  ))}
-                </Box>
-              )}
-            </>
+              <FormControl>
+                <FormLabel>Source Format</FormLabel>
+                <Select onChange={(e) => updateProcess("source_format", e.target.value)}>
+                  <option value="pdf">PDF</option>
+                  <option value="csv">CSV</option>
+                </Select>
+              </FormControl>
+              <FormControl>
+                <FormLabel>Report Name</FormLabel>
+                <Input onChange={(e) => updateProcess("report_name", e.target.value)} placeholder="Please Report Name"/>
+              </FormControl>
+            </Grid>
+            </Box>
           )}
-        </Box>
 
-      </Card>
+
+
+
+
+
+
+          {selectedProcess.process_type == "journal_creation" && (
+            <Box borderWidth="2px" borderRadius="md" p={4}>
+
+            <Grid templateColumns="repeat(1, 1fr)" gap={4} width={"50%"}>
+              <FormControl>
+                <FormLabel>Journal Name</FormLabel>
+                <Input onChange={(e) => updateProcess("journal_name", e.target.value)} placeholder="Please Enter Journal Name" />
+              </FormControl>
+              <FormControl>
+                <FormLabel>Journal Format</FormLabel>
+                <Input onChange={(e) => updateProcess("journal_format", e.target.value)} placeholder="Please Enter Journal Format"/>
+              </FormControl>
+            </Grid>
+            </Box>
+          )}
+
+          {selectedProcess.process_type === "exception_case_creation" && (
+            <Box borderWidth="2px" borderRadius="md" p={4}>
+
+            <Grid templateColumns="repeat(1, 1fr)" gap={4} width={"50%"}>
+              <FormControl>
+                <FormLabel>Case Assignation</FormLabel>
+                <Select onChange={(e) => updateProcess("case_assignation", e.target.value)}>
+                  <option value="Auto">Auto</option>
+                  <option value="Manual">Manual</option>
+                </Select>
+              </FormControl>
+              <FormControl>
+                <FormLabel>Case SLA (days)</FormLabel>
+                <Input type="number" onChange={(e) => updateProcess("case_sla", e.target.value)}  placeholder="Please Enter Case SLA (days)"/>
+              </FormControl>
+            </Grid>
+            </Box>
+          )}
+          {(selectedProcess.process_type === "data_mapping" || selectedProcess.process_type === "recon_processing") && (
+            <Box borderWidth="2px" borderRadius="md" p={4}>
+              <Grid templateColumns={`repeat(${selectedProcess.process_type === "recon_processing" ? 4 : 3}, 1fr)`} gap={4} alignItems="center">
+                <FormLabel>Source Field Name</FormLabel>
+                {selectedProcess.process_type === "recon_processing" && <FormLabel>Operation</FormLabel>}
+                <FormLabel>System Field Name</FormLabel>
+                <Box></Box>
+              </Grid>
+
+              {mappings.map((mapping, index) => (
+                <Grid key={index} templateColumns={`repeat(${selectedProcess.process_type === "recon_processing" ? 4 : 3}, 1fr)`} gap={4} mb={2}>
+                  {/* Editable Source Field */}
+                  <Input
+                    value={mapping.source}
+                    onChange={(e) => updateMapping(index, "source", e.target.value)}
+                  />
+
+                  {/* Editable Operation Field (Only for Maybank) */}
+                  {selectedProcess.process_type === "recon_processing" && (
+                    <Select
+                      value={mapping.operation}
+                      onChange={(e) => updateMapping(index, "operation", e.target.value)}
+                    >
+                      <option value="Equal">Equal</option>
+                      <option value="Greater Than">Greater Than</option>
+                    </Select>
+                  )}
+
+                  {/* Editable System Field */}
+                  <Input
+                    value={mapping.system}
+                    onChange={(e) => updateMapping(index, "system", e.target.value)}
+                  />
+
+                  {/* Add/Remove Buttons */}
+                  <Flex>
+                    <IconButton
+                      icon={<MinusIcon />}
+                      colorScheme="red"
+                      onClick={() => removeMapping(index)}
+                      aria-label="Remove field"
+                      mr={2}
+                    />
+                    {index === mappings.length - 1 && (
+                      <IconButton
+                        icon={<AddIcon />}
+                        colorScheme="green"
+                        onClick={addMapping}
+                        aria-label="Add field"
+                      />
+                    )}
+                  </Flex>
+                </Grid>
+              ))}
+            </Box>
+          )}
+       
+         
+      </Box>
+    </Card >
       <Flex justifyContent="flex-end" pl={10} pr={10} pt={10} >
         <Box>
           <Space size="small">

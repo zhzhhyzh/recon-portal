@@ -51,38 +51,25 @@ const ReconProcessConfiguration = () => {
     setMappings(mappings.filter((_, i) => i !== index));
   };
 
-  const InitialData = [
-    {
-      "process_name": "Data Mapping",
-      "process_seq": 1,
-      "process_type": "Data Mapping",
-      "program_name": "data_mapping",
-      "report_type": "a"
-
-
-    },
-    {
-      "process_name": "Compare Data",
-      "process_seq": 2,
-      "process_type": "Data Matching",
-      "program_name": "data_matching",
-      "report_type": "b"
-
-
-    },
-    {
-      "process_name": "Data Mapping",
-      "process_seq": 3,
-      "process_type": "Journal Generation",
-      "program_name": "generate_journal",
-      "report_type": "b"
-
-
-    }
-  ]
+  interface Process {
+    name: string;
+    description: string;
+    report_path: string;
+    report_type: string;
+    status: string;
+    [key: string]: string; // Allow indexing with string keys
+  }
+  
+  const InitialData: Process[] = [
+    { name: "IPay", description: "IPay is a payment method", report_path: "Entity A", report_type: "a", status: "Active" },
+    { name: "Maybank", description: "Maybank is a payment method", report_path: "Entity B", report_type: "b", status: "Disabled" },
+    { name: "RHBBank", description: "RHBBank is a payment method", report_path: "Type B", report_type: "c", status: "Active" },
+  ];
   const numberId = Number(router?.query?.id) || 1;
-  const selectedProcess = InitialData.find((item) => item.process_seq === numberId);
-
+  const [selectedProcess, setSelectedProcess] = useState<Process>(InitialData[numberId - 1]);
+    const handleChange = (field:any, value:any) => {
+    setSelectedProcess((prev) => ({ ...prev, [field]: value }));
+  };
   const dummyReq = async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
   };
@@ -131,21 +118,37 @@ const ReconProcessConfiguration = () => {
         className="grid grid-cols-1 gap-6"
       >
         <Box p={6} borderWidth="2px" borderRadius="md">
-          <Grid templateColumns="repeat(1, 1fr)" gap={4} mb={6} width={"50%"}>
-            <FormControl>
-              <FormLabel>Configuration Name</FormLabel>
-              <Input value={"IPay"} isReadOnly={String(router.query.mode) == "EDIT"}></Input>
-            </FormControl>
+        <Grid templateColumns="repeat(2, 1fr)" gap={4}>
+  {Object.keys(selectedProcess).map((key) => {
+    if (key === "status" && mode !== "EDIT") return null; // Hide status field unless in EDIT mode
 
-
-
-            <FormControl>
-              <FormLabel>Report Type</FormLabel>
-              <Select value={"a"} onChange={(e) => setReportType(e.target.value)}>
+    return (
+      <FormControl key={key}>
+        <FormLabel>{key.replace("_", " ").toUpperCase()}</FormLabel>
+        {key === "report_type" || key === "status" ? (
+          <Select value={selectedProcess[key]} onChange={(e) => handleChange(key, e.target.value)}>
+            {key === "report_type" ? (
+              <>
                 <option value="a">Entity A</option>
-                <option value="maybank">Maybank</option>
-              </Select>
-            </FormControl>
+                <option value="b">Entity B</option>
+                <option value="c">Type B</option>
+              </>
+            ) : (
+              <>
+                <option value="Active">Active</option>
+                <option value="Disabled">Disabled</option>
+              </>
+            )}
+          </Select>
+        ) : (
+          <Input value={selectedProcess[key]} onChange={(e) => handleChange(key, e.target.value)} />
+        )}
+      </FormControl>
+    );
+  })}
+</Grid>
+        <Grid templateColumns="repeat(1, 1fr)" gap={4} padding={"20px 0px"}>
+
 
              <FormControl>
                     <FormLabel>Report Document</FormLabel>

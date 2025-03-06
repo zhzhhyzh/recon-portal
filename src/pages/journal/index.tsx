@@ -92,7 +92,7 @@ export default function TranCodePage() {
     {
       key: "1",
       psjrnsmd: "2024-07-01",
-      psjrnrtp: "ETCM - for Nissan Motor Purchases",
+      psjrnrtp: "ETCM - Edaran Tan Chong Motors Sdn Bhd",
       psjrndcn: "xxxx_2.pdf",
       psjrnsts: "C - Completed",
       psjrnscc: 200,
@@ -101,7 +101,7 @@ export default function TranCodePage() {
     {
       key: "2",
       psjrnsmd: "2024-07-02",
-      psjrnrtp: "TCIE - for Trucks",
+      psjrnrtp: "TCIE - Tan Chong Industry Equipment",
       psjrndcn: "xxxx_1.csv",
       psjrnsts: "C - Completed",
       psjrnscc: 300,
@@ -111,10 +111,10 @@ export default function TranCodePage() {
 
   const ddlData: Record<string, DDL_TYPES[]> = {
     TRNSDORC: [
-      { prgecode: "ETCM", prgedesc: "for Nissan Motor Purchases" },
-      { prgecode: "TCEC", prgedesc: "for Renault Cars" },
-      { prgecode: "TCIE", prgedesc: "for Trucks" },
-      { prgecode: "TCEAS", prgedesc: "for Workshop Services" },
+      { prgecode: "ETCM", prgedesc: "ETCM - Edaran Tan Chong Motors Sdn Bhd" },
+      { prgecode: "TCEC", prgedesc: "TCEC - Tan Chong Euro Cars" },
+      { prgecode: "TCIE", prgedesc: "TCIE - Tan Chong Industry Equipment" },
+      { prgecode: "TCEAS", prgedesc: "TCEAS - Tan Chong Ekspres Auto Service Sdn Bhd" },
     ],
     TRNSAFFCD: [
       { prgecode: "A1", prgedesc: "Status A" },

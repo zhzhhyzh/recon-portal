@@ -82,6 +82,7 @@ export default function TranCodePage() {
     {
       id: "1",
       pscfgnme: "IPay",
+      pscfgdsc: "IPay is a payment method",
       pscfgtyp: "Entity A",
       pscfgsts: "Yes",
       crtusr: "Chia",
@@ -89,6 +90,8 @@ export default function TranCodePage() {
     {
       id: "2",
       pscfgnme: "Maybank",
+      pscfgdsc: "Maybank is a payment method",
+
       pscfgtyp: "Entity B",
       pscfgsts: "No",
       crtusr: "Lee",
@@ -96,6 +99,8 @@ export default function TranCodePage() {
     {
       id: "3",
       pscfgnme: "RHB Bank",
+      pscfgdsc: "RHB is a payment method",
+
       pscfgtyp: "Type B",
       pscfgsts: "Yes",
       crtusr: "Lee",
@@ -133,7 +138,12 @@ export default function TranCodePage() {
       key: "pscfgnme",
     },
     {
-      title: "Report Type",
+      title: "Description",
+      dataIndex: "pscfgdsc",
+      key: "pscfgdsc",
+    },
+    {
+      title: "Report Path",
       dataIndex: "pscfgtyp",
       key: "pscfgtyp",
     },
