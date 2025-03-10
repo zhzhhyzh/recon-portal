@@ -110,6 +110,13 @@ export default function TranCodePage() {
     {
       id: "5",
       pscfgnme: "5",
+      pscfgtyp: "Validate Amount Paid",
+      pscfgsts: "Yes",
+      crtusr: "Lee",
+    },
+    {
+      id: "6",
+      pscfgnme: "6",
       pscfgtyp: "Generate Exception Case",
       pscfgsts: "Yes",
       crtusr: "Lee",
