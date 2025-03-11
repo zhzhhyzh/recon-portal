@@ -22,7 +22,7 @@ import { GoChecklist, GoCreditCard } from "react-icons/go";
 import { BiSolidReport, BiSolidCloud } from "react-icons/bi";
 import { access } from "fs";
 import { GiSawedOffShotgun } from "react-icons/gi";
-import { CiMail } from "react-icons/ci";
+import { CiMail, CiPhone } from "react-icons/ci";
 import { CgBrowser } from "react-icons/cg";
 //label must be unique !!!
 
@@ -43,6 +43,7 @@ export const menus: Array<NavItem> = [
         root: "Inbox",
         icon: CiMail ,
       },
+      
       {
         label: "Recon Journal",
         href: "/journal",
@@ -257,7 +258,7 @@ export const menus: Array<NavItem> = [
         children: [
           {
             label: "Customer Profile",
-            // href: "",
+            href: "/customer",
             // permissions: [],
           },
         ],
